@@ -1,4 +1,3 @@
-[00:00:01]  
 **Introduction and Course Overview**
 
 - Host Nana introduces the **Kubernetes crash course** designed to teach foundational Kubernetes concepts and practical skills within an hour.
@@ -10,7 +9,6 @@
 - Kubernetes is complex but widely used; this course aims to provide a strong starting point.
 - Nana also promotes a more advanced **Kubernetes Administrator course** targeting those aiming for certification (CKA exam) and in-depth cluster management skills.
 
-[00:01:43]  
 **What is Kubernetes?**
 
 - Kubernetes is an **open-source container orchestration framework**, originally developed by Google.
@@ -18,7 +16,6 @@
 - Kubernetes addresses challenges from the rise of **microservices architecture** and container proliferation, where applications can comprise hundreds or thousands of containers.
 - Managing such scale manually or with scripts is impractical, leading to the need for orchestration tools like Kubernetes.
 
-[00:02:19]  
 **Problems Kubernetes Solves and Key Features**
 
 - Kubernetes emerged to manage:
@@ -27,7 +24,6 @@
   - **Disaster recovery**: provides mechanisms to back up and restore data, maintaining application state even after failures.
 - These features are critical for microservices and containerized application reliability and flexibility.
 
-[00:04:15]  
 **Kubernetes Architecture Overview**
 
 - A **Kubernetes cluster** consists of:
@@ -43,7 +39,6 @@
 - Worker nodes typically have more resources than master nodes due to workload demands.
 - In production, multiple master nodes ensure **high availability** and cluster resilience.
 
-[00:09:02]  
 **Core Kubernetes Components Explained Through a Web Application Use Case**
 
 - **Node**: A physical or virtual server.
@@ -56,7 +51,6 @@
   - Types of services include **internal** (accessible only within the cluster) and **external** (expose applications outside the cluster).
 - For user-friendly URLs and secure access, Kubernetes uses **Ingress**, which routes external traffic to services.
 
-[00:15:09]  
 **Configuration Management: ConfigMap and Secret**
 
 - **ConfigMap**: Stores non-sensitive configuration data (e.g., database URLs) externally from containers, allowing easy updates without rebuilding application images.
@@ -64,14 +58,12 @@
   - Kubernetes does not encrypt secrets by default; encryption requires external tools or cloud-provider solutions.
 - Both ConfigMaps and Secrets can be injected into pods as environment variables or config files.
 
-[00:18:00]  
 **Data Persistence with Volumes**
 
 - Pods are ephemeral, so **data persistence** requires external storage via **Volumes**.
 - Volumes attach physical storage (local or remote/cloud) to pods to ensure data survives pod restarts.
 - Kubernetes itself does **not manage data backup or replication**; this responsibility lies with cluster administrators or external tools.
 
-[00:20:28]  
 **Ensuring High Availability with Replication and Load Balancing**
 
 - Single pod deployments risk downtime if pods crash or nodes fail.
@@ -82,7 +74,6 @@
 - Kubernetes offers **StatefulSets** to handle stateful app replication with synchronized storage access.
 - However, StatefulSets are more complex, so databases are often hosted outside Kubernetes for simplicity.
 
-[00:25:27]  
 **Summary of Key Kubernetes Components Covered**  
 | Component | Description | Use Case |
 |--------------|------------------------------------------------------------------------------------------------|---------------------------------------------|
@@ -95,7 +86,6 @@
 | Deployment | Blueprint for pod replication and lifecycle management | Stateless app scaling and self-healing |
 | StatefulSet | Manages stateful app replicas with stable identities and storage | Databases and stateful services |
 
-[00:26:37]  
 **Interacting with Kubernetes: API Server and kubectl**
 
 - All configuration changes flow through the **API Server** on the master node.
@@ -104,7 +94,6 @@
 - Kubernetes continuously compares **desired state** to **actual state** and self-heals discrepancies.
 - **kubectl** is the most powerful and common interface for managing any Kubernetes cluster, be it local, cloud, or hybrid.
 
-[00:32:53]  
 **Local Kubernetes Development with Minikube and kubectl**
 
 - **Minikube** creates a local single-node Kubernetes cluster on your machine, combining master and worker processes.
@@ -113,7 +102,6 @@
 - Docker can be used as the driver to host Minikube itself on your local machine.
 - Minikube is ideal for learning, development, and testing Kubernetes locally without a full multi-node cluster setup.
 
-[00:36:15]  
 **Installation and Setup of Minikube and Docker**
 
 - Installation varies by OS; official documentation is recommended for best practices.
@@ -121,7 +109,6 @@
 - After installing Docker and Minikube, cluster startup is simple with `minikube start --driver=docker`.
 - `minikube status` confirms cluster health; `kubectl get nodes` shows the single node acting as control plane and worker.
 
-[00:41:24]  
 **Hands-on Demo: Deploying a MongoDB Database and Web Application**
 
 - Application setup includes:
@@ -134,7 +121,6 @@
 - Deployment files specify pod templates, container images, ports, labels, and environment variables sourced from ConfigMap and Secret.
 - Services link pods and expose them internally or externally as needed.
 
-[00:47:03]  
 **Key YAML Configuration Concepts**
 
 - Kubernetes YAML files consist of:
@@ -144,7 +130,6 @@
 - Labels and selectors are critical for associating pods with deployments and services.
 - Example best practice: use label key `app` with your application name as the value.
 
-[00:52:20]  
 **Service Configuration Details**
 
 - Services use selectors to match pods by labels and forward traffic accordingly.
@@ -152,14 +137,12 @@
 - To expose services externally, set **service type** to `NodePort` and define a valid node port (range 30000-32767).
 - NodePort exposes service on the node IP and specified port, enabling browser access.
 
-[00:56:47]  
 **Passing Configuration and Secrets as Environment Variables**
 
 - Environment variables in pods are set under `env` with `name` and `valueFrom` attributes.
 - Values can be referenced from ConfigMaps and Secrets, enabling decoupling of sensitive and non-sensitive configurations from container images.
 - This approach simplifies updates and reusability across multiple applications.
 
-[01:04:14]  
 **Deploying the Application Components**
 
 - Order matters: create ConfigMap and Secret first, then MongoDB deployment and service, finally web application deployment and service.
@@ -168,14 +151,12 @@
 - Specific commands like `kubectl get configmap` and `kubectl get secret` display those resources.
 - Use `kubectl describe  ` for detailed info and `kubectl logs ` for container logs.
 
-[01:09:12]  
 **Accessing the Web Application via NodePort**
 
 - Use `minikube ip` to get the cluster node IP.
 - Access the application at `http://:`.
 - Demonstration shows persistent data storage by saving and retrieving data via the web app connected to MongoDB.
 
-[01:11:16]  
 **Final Remarks and Further Learning**
 
 - The course covers the essentials to build and deploy containerized applications with Kubernetes using core components: pods, services, ingress, config maps, secrets, volumes, deployments, and stateful sets.
